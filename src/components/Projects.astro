@@ -1,8 +1,44 @@
 ---
+import { Image } from 'astro:assets';
+
+// Import images
+import imgNexus from '../assets/projects/nexustours.webp';
+import imgLaPerla from '../assets/projects/laperla.webp';
+import imgSian from '../assets/projects/sian.webp';
+import imgChableValle from '../assets/projects/chable-valle.webp';
+import imgThingsTodos from '../assets/projects/thingstodos.webp';
+import imgGrHub from '../assets/projects/grhub.webp';
+import imgGhutersa from '../assets/projects/ghutersa.webp';
+import imgTerraPlaya from '../assets/projects/terraplaya.webp';
+import imgChableYucatan from '../assets/projects/chable-yucatan.webp';
+import imgChableCostalegre from '../assets/projects/chable-costalegre.webp';
+import imgTropical from '../assets/projects/tropical.webp';
+import imgRequiAi from '../assets/projects/requiai.webp';
+
 const projects = [
+  {
+    title: "NexusTours",
+    type: "Proyecto Destacado",
+    description: "Plataforma líder en reservas de excursiones, traslados y actividades turísticas en múltiples destinos.",
+    image: imgNexus,
+    url: "https://www.nexustours.com",
+    private: false,
+    gradient: "from-purple-500 to-pink-500"
+  },
+  {
+    title: "La Perla Hotel Boutique",
+    type: "Colaboración",
+    description: "Sitio web para un exclusivo hotel boutique, destacando sus instalaciones, servicios y sistema de reservas.",
+    image: imgLaPerla,
+    url: "https://laperlahotelboutique.com/",
+    private: false,
+    gradient: "from-cyan-500 to-blue-500"
+  },
   {
     title: "Sian Experience",
     type: "Proyecto Propio",
+    description: "Plataforma digital interactiva para descubrir y reservar experiencias turísticas únicas y personalizadas.",
+    image: imgSian,
     url: "https://www.sianexperience.com/",
     private: false,
     gradient: "from-purple-500 to-pink-500"
@@ -10,6 +46,8 @@ const projects = [
   {
     title: "Chablé Valle de Guadalupe Residences",
     type: "Proyecto Propio",
+    description: "Sitio web elegante para residencias de lujo en Valle de Guadalupe, integrando naturaleza y arquitectura.",
+    image: imgChableValle,
     url: "https://chvalledeguadaluperesidences.com/",
     private: false,
     gradient: "from-purple-500 to-pink-500"
@@ -17,6 +55,8 @@ const projects = [
   {
     title: "Backoffice Thingstodos",
     type: "Proyecto Propio (Interno)",
+    description: "Sistema avanzado de administración interno para la gestión eficiente de actividades y reservaciones.",
+    image: imgThingsTodos,
     url: null,
     private: true,
     gradient: "from-gray-500 to-gray-700"
@@ -24,6 +64,8 @@ const projects = [
   {
     title: "GR HUB Backoffice",
     type: "Proyecto Propio (Interno)",
+    description: "Panel de control centralizado y seguro para la gestión operativa y administrativa de la plataforma.",
+    image: imgGrHub,
     url: null,
     private: true,
     gradient: "from-gray-500 to-gray-700"
@@ -31,6 +73,8 @@ const projects = [
   {
     title: "Ghutersa",
     type: "Colaboración",
+    description: "Desarrollo web corporativo moderno para presentar servicios y proyectos de la empresa con alto impacto visual.",
+    image: imgGhutersa,
     url: "https://guthersa.com/",
     private: false,
     gradient: "from-cyan-500 to-blue-500"
@@ -38,6 +82,8 @@ const projects = [
   {
     title: "Terra playa",
     type: "Colaboración",
+    description: "Plataforma inmobiliaria intuitiva para la promoción y venta de propiedades exclusivas frente al mar.",
+    image: imgTerraPlaya,
     url: "https://www.terraplaya.com/",
     private: false,
     gradient: "from-cyan-500 to-blue-500"
@@ -45,6 +91,8 @@ const projects = [
   {
     title: "Chable Yucatan Residences",
     type: "Colaboración",
+    description: "Portal premium de residencias de lujo en Yucatán, destacando el estilo de vida, historia y amenidades.",
+    image: imgChableYucatan,
     url: "https://chyucatanresidences.com/",
     private: false,
     gradient: "from-cyan-500 to-blue-500"
@@ -52,6 +100,8 @@ const projects = [
   {
     title: "Chable Costalegre Residences",
     type: "Colaboración",
+    description: "Sitio web promocional e inmersivo para un desarrollo residencial de alto nivel en las costas de Jalisco.",
+    image: imgChableCostalegre,
     url: "https://chcostalegreresidences.com/",
     private: false,
     gradient: "from-cyan-500 to-blue-500"
@@ -59,6 +109,8 @@ const projects = [
   {
     title: "Tropical Incentives",
     type: "Colaboración",
+    description: "Plataforma integral de gestión de destinos y organización de eventos corporativos en el Caribe.",
+    image: imgTropical,
     url: "https://tropicalincentives.com/",
     private: false,
     gradient: "from-cyan-500 to-blue-500"
@@ -66,6 +118,8 @@ const projects = [
   {
     title: "Requi.AI",
     type: "Colaboración (Interno)",
+    description: "Plataforma integral para la gestión de inventarios, requisiciones y ventas, con control avanzado de roles y permisos.",
+    image: imgRequiAi,
     url: null,
     private: true,
     gradient: "from-gray-500 to-gray-700"
@@ -82,30 +136,47 @@ const projects = [
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {projects.map((project, index) => (
-        <div class={`liquid-glass-card group flex flex-col justify-between h-full relative overflow-hidden reveal-on-scroll`} style={`transition-delay: ${index * 100}ms`}>
-          <div class={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${project.gradient} opacity-50 group-hover:opacity-100 transition-opacity duration-300`}></div>
+        <div class={`liquid-glass-card group flex flex-col h-full relative overflow-hidden reveal-on-scroll`} style={`transition-delay: ${index * 100}ms; padding: 0;`}>
+          <div class={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${project.gradient} z-20`}></div>
           
-          <div class="mb-6">
-            <span class="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 mb-4">
-              {project.type}
-            </span>
-            <h3 class="text-xl font-bold text-white mb-2">{project.title}</h3>
+          <div class="relative w-full h-48 overflow-hidden bg-gray-800/80">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+            <Image 
+              src={project.image} 
+              alt={project.title}
+              width={600}
+              class="w-full h-full object-cover object-top transition-transform duration-700 ease-in-out group-hover:scale-110 opacity-70 group-hover:opacity-100"
+            />
+            
+            <div class="absolute bottom-4 left-5 z-20">
+               <span class="inline-block px-3 py-1 bg-black/40 backdrop-blur-md border border-white/10 rounded-full text-xs text-gray-200">
+                {project.type}
+              </span>
+            </div>
           </div>
           
-          <div class="mt-auto">
-            {project.private ? (
-              <div class="flex items-center text-gray-500 text-sm gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                Privado (Interno)
-              </div>
-            ) : (
-              <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-medium gap-1 group/link">
-                Visitar sitio web
-                <svg class="w-4 h-4 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-              </a>
-            )}
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">{project.title}</h3>
+            
+            <p class="text-gray-400 text-sm mb-6 flex-grow leading-relaxed">
+              {project.description}
+            </p>
+            
+            <div class="mt-auto pt-4 border-t border-white/10">
+              {project.private ? (
+                <div class="flex items-center text-gray-500 text-sm gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                  Privado (Interno)
+                </div>
+              ) : (
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-medium gap-1 group/link">
+                  Visitar sitio web
+                  <svg class="w-4 h-4 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       ))}
